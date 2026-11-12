@@ -1,9 +1,9 @@
 [project]
 name = "lca-modeller"
-version = "0.1.5-beta"
+dynamic = ["version"]
 description = "Python library to build parametric LCA models from a configuration file."
 readme = "README.md"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.12,<3.15"
 license = { text = "GPL-3.0-only" }
 
 authors = [
@@ -21,17 +21,24 @@ keywords = [
 
 dependencies = [
     "lca-algebraic-bw25==1.4.2",
-    "premise>=2.5.2,<3",
+    "premise[bw25]>=2.6.0,<3",
     "jupyterlab",
     "ruamel.yaml>=0.15,<0.19",
     "ensure>=1.0.0,<2",
     "eight>=1.0.1,<2",
     "matplotlib>=3.7,<4",
     "pyvis>=0.3.0,<0.4",
-    "pyarrow<26" # temporary fix related to premise and pyarrow versioning issue (https://github.com/polca/premise/commit/25609ce1ba626303276ef02f9e5eb1a1fb0e7136)
+]
+
+[dependency-groups]
+lint = [
+    "pre-commit>=3.5.0,<4",
+    "nbstripout>=0.6.0,<0.7",
+    "ruff==0.5.4",
 ]
 
 [tool.uv]
+default-groups = "all"
 required-environments = [
     "sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
@@ -41,8 +48,6 @@ required-environments = [
 ]
 
 constraint-dependencies = [
-    # (from premise) llvmlite >=0.46 dropped Intel-macOS wheels
-    "numba<0.63; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     # (from premise) cryptography >=49 dropped Intel-macOS wheels
     "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
