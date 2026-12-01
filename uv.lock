@@ -2068,7 +2068,7 @@ bw25 = [
 
 [[package]]
 name = "lca-modeller"
-version = "0.1.6b0"
+version = "0.1.7b0"
 source = { editable = "." }
 dependencies = [
     { name = "eight" },

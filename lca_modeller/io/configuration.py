@@ -14,6 +14,7 @@ from bw2io.utils import activity_hash
 from bw2data.backends.schema import ActivityDataset
 from jsonschema import validate
 import lca_algebraic as agb
+from lca_algebraic.cache import clear_caches
 from sympy import sympify
 import logging
 import os.path as pth
@@ -422,14 +423,23 @@ def create_custom_lcia_method(name: str, filepath: str, unit: str = None, source
                 })
 
         method = bw2data.Method(definition["name"])
+        factors = custom_cfs + inherited
+        factors_changed = False
         if method.name in bw2data.methods:
+            factors_changed = sorted(method.load(), key=lambda row: row[0]) != sorted(
+                factors, key=lambda row: row[0]
+            )
             del bw2data.methods[method.name]
         method.register(
             description=definition["description"],
             filename=definition["filename"], unit=definition["unit"],
         )
         # Method.write already processes the method; the importer processes it twice.
-        method.write(custom_cfs + inherited)
+        method.write(factors)
+        # lca-algebraic tracks inventory revisions, so a same-name CF edit
+        # leaves both cached background scores and compiled expressions stale.
+        if factors_changed:
+            clear_caches()
 
     importer.statistics()
     if source_method:

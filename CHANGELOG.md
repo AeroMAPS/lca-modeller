@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 0.1.7-beta
+
+- Fixed stale impact scores after updating characterization factors in an existing custom LCIA method. LCA-Modeller clears lca-algebraic’s score and expression caches when factors change and preserves them when the factors are unchanged.
+
+## Version 0.1.6-beta
+
+- Switched to the published `lca-algebraic[bw25]` package for Brightway 2.5 and removed the Git override for `lca-algebraic-bw25`.
+- Support for Python 3.11–3.13. Uses Premise 2.5.2 on Python 3.11 and Premise >2.7.1 on Python 3.12 and 3.13.
+
 ## Version 0.1.5-beta
 LCA-Modeller now builds the foreground system more efficiently:
 - Premise activities are now defined by separate branches for each year, with a single interpolation layer at the top, avoiding overly complicated sympy expressions.
